@@ -1,20 +1,55 @@
 package com.iticbcn.amongusirl
 
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
+import android.widget.Toast
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
+import com.iticbcn.amongusirl.databinding.ActivityLobyBinding
+import kotlinx.coroutines.launch
 
 class LobyActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityLobyBinding
+    private val viewModel: LobyViewModel by viewModels()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-        setContentView(R.layout.activity_loby)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
+        binding = ActivityLobyBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+
+        initListeners()
+        initObservers()
+    }
+
+    private fun initObservers() {
+        viewModel.state.observe(this) { state ->
+            when (state) {
+                JoinState.Error -> showJoinError()
+                JoinState.Joined -> navigateToGame()
+                JoinState.Joining -> showWaiting()
+                JoinState.Wait -> null
+            }
         }
+    }
+
+    private fun initListeners() {
+        binding.buttonJoinLoby.setOnClickListener {
+            lifecycleScope.launch {
+                viewModel.join(binding.etCodi.text.toString(), binding.etNom.text.toString())
+            }
+        }
+    }
+
+    private fun showJoinError() {
+        Toast.makeText(this, "No s'ha pogut connectar el loby", Toast.LENGTH_LONG).show()
+    }
+
+    private fun navigateToGame() {
+        // TODO: Navigate to next activity
+    }
+
+    private fun showWaiting() {
+        // TODO: show ui or change to waiting activity.
     }
 }
