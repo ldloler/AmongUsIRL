@@ -1,6 +1,8 @@
 package com.iticbcn.amongusirl
 
+import android.opengl.Visibility
 import android.os.Bundle
+import android.view.View
 import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
@@ -17,14 +19,18 @@ class LobyActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityLobyBinding.inflate(layoutInflater)
         setContentView(binding.root)
-
+        initUi()
         initListeners()
         initObservers()
     }
 
+    private fun initUi() {
+        binding.llMsgEspera.visibility = View.INVISIBLE
+    }
+
     private fun initObservers() {
-        viewModel.state.observe(this) { state ->
-            when (state) {
+        viewModel.state.observe(this) { estat ->
+            when (estat) {
                 JoinState.Error -> showJoinError()
                 JoinState.Joined -> navigateToGame()
                 JoinState.Joining -> showWaiting()
@@ -42,6 +48,7 @@ class LobyActivity : AppCompatActivity() {
     }
 
     private fun showJoinError() {
+        // Shows connecting error to game.
         Toast.makeText(this, "No s'ha pogut connectar el loby", Toast.LENGTH_LONG).show()
     }
 
@@ -50,6 +57,9 @@ class LobyActivity : AppCompatActivity() {
     }
 
     private fun showWaiting() {
-        // TODO: show ui or change to waiting activity.
+        // Shows ui or change to waiting activity.
+        binding.llEditTexts.visibility = View.INVISIBLE
+        binding.llMsgEspera.visibility = View.VISIBLE
+
     }
 }
