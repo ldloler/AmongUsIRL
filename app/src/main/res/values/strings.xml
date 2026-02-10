@@ -1,3 +1,9 @@
 <resources>
     <string name="app_name">Among Us IRL</string>
+    <string name="fondo_loby_img">Fondo de pantalla de la sala de estar de la nave.</string>
+    <string name="title_app">AMONG US</string>
+    <string name="subtitle_text">IRL</string>
+    <string name="hint_insert_codi">Insereix el codi</string>
+    <string name="hint_insert_nom">Escriu el teu nom</string>
+    <string name="descripcio_boto_loby">Boto per unirse al loby</string>
 </resources>
