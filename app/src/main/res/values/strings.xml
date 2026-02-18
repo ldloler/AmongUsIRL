@@ -6,4 +6,5 @@
     <string name="hint_insert_codi">Insereix el codi</string>
     <string name="hint_insert_nom">Escriu el teu nom</string>
     <string name="descripcio_boto_loby">Boto per unirse al loby</string>
+    <string name="bttn_join_text">Uneix-te a la partida</string>
 </resources>
