@@ -1,17 +1,22 @@
 package com.iticbcn.amongusirl
 
+import android.graphics.Color
 import android.os.Bundle
+import android.util.Log
+import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import com.iticbcn.amongusirl.databinding.ActivityGameBinding
 
 class Game : AppCompatActivity() {
 
-    private var binding: ActivityGameBinding = ActivityGameBinding.inflate(layoutInflater)
+    private lateinit var binding: ActivityGameBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_game)
+
+        binding = ActivityGameBinding.inflate(layoutInflater)
 
         initUi()
         initListeners()
@@ -19,11 +24,11 @@ class Game : AppCompatActivity() {
     }
 
     private fun initObservers() {
-        TODO("Not yet implemented")
+        Log.d("initObservers", "Not yet inplemented")
     }
 
     private fun initListeners() {
-        TODO("Not yet implemented")
+        Log.d("initListeners", "Not yet inplemented")
     }
 
     private fun initUi() {
@@ -43,6 +48,12 @@ class Game : AppCompatActivity() {
                 layoutInflater.inflate(R.layout.task_item, binding.llTaskList, false) as TextView
 
             viewTarea.text = tarea
+
+            val params = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                50
+            )
+            viewTarea.layoutParams = params
 
             binding.llTaskList.addView(viewTarea)
         }
