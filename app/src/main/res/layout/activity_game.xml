@@ -24,6 +24,19 @@
             android:src="@drawable/tasks_bar_background" />
 
         <ImageView
+            android:layout_width="0dp"
+            android:layout_height="30dp"
+            android:adjustViewBounds="true"
+            android:contentDescription="@string/task_bar_foreground"
+            android:scaleType="fitXY"
+            android:src="@drawable/tasks_bar_foreground"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintWidth_percent="0.3"
+            android:layout_marginHorizontal="10dp"/>
+
+        <ImageView
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:contentDescription="@string/task_bar_frame"
@@ -46,6 +59,7 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="20dp"
+        android:layout_marginBottom="20dp"
         app:cardBackgroundColor="@color/translucid_white"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/cl_tasks_bar"
@@ -67,23 +81,18 @@
                 android:textColorHint="@color/white"
                 android:textStyle="bold" />
 
-            <ScrollView
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_tesklist"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:fillViewport="true">
+                tools:listitem="@layout/task_item" />
 
-                <LinearLayout
-                    android:id="@+id/ll_task_list"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical">
-                </LinearLayout>
-            </ScrollView>
         </LinearLayout>
     </androidx.cardview.widget.CardView>
 
     <!--Tripulant card-->
     <ImageView
+        android:id="@+id/tipulant_card"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:scaleType="fitXY"

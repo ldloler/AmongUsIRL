@@ -10,4 +10,5 @@
     <string name="task_bar_background">Task bar background</string>
     <string name="task_bar_frame">Task bar frame</string>
     <string name="tasks_title"><u>Tascas:</u></string>
+    <string name="task_bar_foreground">Task bar foreground</string>
 </resources>

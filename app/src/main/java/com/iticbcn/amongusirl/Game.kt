@@ -6,6 +6,7 @@ import android.util.Log
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.iticbcn.amongusirl.databinding.ActivityGameBinding
 
 class Game : AppCompatActivity() {
@@ -14,9 +15,8 @@ class Game : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_game)
-
         binding = ActivityGameBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
         initUi()
         initListeners()
@@ -41,21 +41,10 @@ class Game : AppCompatActivity() {
             "Navigation: Download Data (0/2)"
         )
 
-        binding.llTaskList.removeAllViews()
+        binding.rvTesklist.layoutManager = LinearLayoutManager(this)
 
-        for (tarea in llistaTasks) {
-            val viewTarea =
-                layoutInflater.inflate(R.layout.task_item, binding.llTaskList, false) as TextView
+        val adapter = GameAdapter(llistaTasks)
 
-            viewTarea.text = tarea
-
-            val params = LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                50
-            )
-            viewTarea.layoutParams = params
-
-            binding.llTaskList.addView(viewTarea)
-        }
+        binding.rvTesklist.adapter = adapter
     }
 }
