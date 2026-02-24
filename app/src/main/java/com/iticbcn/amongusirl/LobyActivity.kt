@@ -1,6 +1,6 @@
 package com.iticbcn.amongusirl
 
-import android.opengl.Visibility
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
@@ -53,7 +53,8 @@ class LobyActivity : AppCompatActivity() {
     }
 
     private fun navigateToGame() {
-        // TODO: Navigate to next activity
+        val intent = Intent(this, Game::class.java)
+        startActivity(intent)
     }
 
     private fun showWaiting() {

@@ -1,0 +1,37 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="1000dp"
+    android:height="120dp"
+    android:viewportWidth="800"
+    android:viewportHeight="120">
+  <path
+      android:pathData="M30,5L770,5A25,25 0,0 1,795 30L795,90A25,25 0,0 1,770 115L30,115A25,25 0,0 1,5 90L5,30A25,25 0,0 1,30 5z"
+      android:strokeWidth="8"
+      android:fillColor="#00000000"
+      android:strokeColor="#000"/>
+  <path
+      android:pathData="M30,10H770A20,20 0,0 1,790 30V90A20,20 0,0 1,770 110H30A20,20 0,0 1,10 90V30A20,20 0,0 1,30 10ZM35,25A10,10 0,0 0,25 35V85A10,10 0,0 0,35 95H765A10,10 0,0 0,775 85V35A10,10 0,0 0,765 25Z"
+      android:strokeWidth="1"
+      android:fillType="evenOdd"
+      android:strokeColor="#666">
+    <aapt:attr name="android:fillColor">
+      <gradient
+          android:startX="10"
+          android:startY="10"
+          android:endX="10"
+          android:endY="110"
+          android:type="linear">
+        <item android:offset="0.2" android:color="#FFAAAAAA"/>
+        <item android:offset="0.5" android:color="#FFEEEEEE"/>
+        <item android:offset="0.8" android:color="#FFAAAAAA"/>
+      </gradient>
+    </aapt:attr>
+  </path>
+  <path
+      android:pathData="M35,25L765,25A10,10 0,0 1,775 35L775,85A10,10 0,0 1,765 95L35,95A10,10 0,0 1,25 85L25,35A10,10 0,0 1,35 25z"
+      android:strokeAlpha="0.5"
+      android:strokeWidth="3"
+      android:fillColor="#00000000"
+      android:strokeColor="#1a2b18"
+      android:fillAlpha="0.5"/>
+</vector>

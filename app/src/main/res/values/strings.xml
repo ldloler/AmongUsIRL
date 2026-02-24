@@ -6,5 +6,10 @@
     <string name="hint_insert_codi">Insereix el codi</string>
     <string name="hint_insert_nom">Escriu el teu nom</string>
     <string name="descripcio_boto_loby">Boto per unirse al loby</string>
+    <string name="task_bar_text">Tasques completades</string>
+    <string name="task_bar_background">Task bar background</string>
+    <string name="task_bar_frame">Task bar frame</string>
+    <string name="tasks_title"><u>Tascas:</u></string>
+    <string name="task_bar_foreground">Task bar foreground</string>
     <string name="bttn_join_text">Uneix-te a la partida</string>
 </resources>

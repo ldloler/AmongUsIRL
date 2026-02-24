@@ -12,6 +12,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.AmongUsIRL">
         <activity
+            android:name=".Game"
+            android:exported="false" />
+        <activity
             android:name=".LobyActivity"
             android:exported="true">
             <intent-filter>
