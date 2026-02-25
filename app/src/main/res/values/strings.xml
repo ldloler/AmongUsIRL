@@ -12,4 +12,5 @@
     <string name="tasks_title"><u>Tascas:</u></string>
     <string name="task_bar_foreground">Task bar foreground</string>
     <string name="bttn_join_text">Uneix-te a la partida</string>
+    <string name="votacio_title">votació</string>
 </resources>
