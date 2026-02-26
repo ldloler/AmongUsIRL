@@ -4,4 +4,5 @@
     <color name="white">#FFFFFFFF</color>
     <color name="yellow">#ffde59</color>
     <color name="translucid_white">#50FFFFFF</color>
+    <color name="grey">#878787</color>
 </resources>
