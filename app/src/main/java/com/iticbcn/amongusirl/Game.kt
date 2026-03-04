@@ -1,10 +1,7 @@
 package com.iticbcn.amongusirl
 
-import android.graphics.Color
 import android.os.Bundle
 import android.util.Log
-import android.widget.LinearLayout
-import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.iticbcn.amongusirl.databinding.ActivityGameBinding
@@ -43,7 +40,7 @@ class Game : AppCompatActivity() {
 
         binding.rvTesklist.layoutManager = LinearLayoutManager(this)
 
-        val adapter = GameAdapter(llistaTasks)
+        val adapter = TasksAdapter(llistaTasks)
 
         binding.rvTesklist.adapter = adapter
     }

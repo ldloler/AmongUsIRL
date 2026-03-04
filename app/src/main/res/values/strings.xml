@@ -13,4 +13,8 @@
     <string name="task_bar_foreground">Task bar foreground</string>
     <string name="bttn_join_text">Uneix-te a la partida</string>
     <string name="votacio_title">votació</string>
+    <string name="button_to_accept_vote">Button to accept vote</string>
+    <string name="buton_to_deny_vote">Buton to deny vote</string>
+    <string name="vote_subtext">qui és l\'impostor?</string>
+    <string name="no_votar_btn_text">no votar</string>
 </resources>
