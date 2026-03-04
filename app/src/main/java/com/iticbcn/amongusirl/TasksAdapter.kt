@@ -4,17 +4,17 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 
-class GameAdapter(
+class TasksAdapter(
     private val items: List<String>,
-) : RecyclerView.Adapter<GameHolder>() {
+) : RecyclerView.Adapter<TasksHolder>() {
 
     /**
      * Crea (infla) la vista de la fila i construeix el ViewHolder.
      */
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): GameHolder {
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): TasksHolder {
         val inflater = LayoutInflater.from(parent.context)
         val view = inflater.inflate(R.layout.task_item, parent, false)
-        return GameHolder(view)
+        return TasksHolder(view)
     }
 
     /**
@@ -25,7 +25,7 @@ class GameAdapter(
     /**
      * Demana al ViewHolder que mostri les dades de la posició donada.
      */
-    override fun onBindViewHolder(holder: GameHolder, position: Int) {
+    override fun onBindViewHolder(holder: TasksHolder, position: Int) {
         val item = items[position]
         holder.bind(item)
     }

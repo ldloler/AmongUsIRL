@@ -16,6 +16,7 @@
         app:strokeWidth="3dp">
 
         <LinearLayout
+            android:id="@+id/ll_user"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:gravity="center"
@@ -24,11 +25,13 @@
 
 
             <ImageView
+                android:id="@+id/iv_img_user"
                 android:layout_width="50dp"
                 android:layout_height="50dp"
                 android:background="#FF0000" />
 
             <TextView
+                android:id="@+id/tv_username"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
