@@ -9,6 +9,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.iticbcn.amongusirl.databinding.ActivityLobyBinding
 import com.iticbcn.amongusirl.databinding.ActivityVoteBinding
 
@@ -60,7 +61,7 @@ class VoteActivity : AppCompatActivity() {
                 Toast.LENGTH_SHORT
             ).show()
 
-            // Send vote to api
+            // TODO: Send vote to api
             binding.btnAccept.visibility = View.INVISIBLE
             binding.btnDeny.visibility = View.INVISIBLE
         }
@@ -74,6 +75,22 @@ class VoteActivity : AppCompatActivity() {
 
             binding.llUserConfirm.visibility = View.INVISIBLE
             binding.llPlayersList.visibility = View.VISIBLE
+        }
+
+        binding.tvNoVotar.setOnClickListener {
+            MaterialAlertDialogBuilder(this)
+                .setTitle("No votar")
+                .setMessage("Estas segur que NO vols votar?")
+                .setNeutralButton("Cancel·lar") { dialog, which ->
+                    // Usuari cancela, no fem res.
+                }
+                .setPositiveButton("Si") { dialog, which ->
+                    binding.llUserConfirm.visibility = View.INVISIBLE
+                    binding.llPlayersList.visibility = View.INVISIBLE
+
+                    // TODO: Send vote to api
+                }
+                .show()
         }
     }
 }

@@ -75,6 +75,7 @@
                 app:strokeWidth="3dp">
 
                 <TextView
+                    android:id="@+id/tv_no_votar"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
