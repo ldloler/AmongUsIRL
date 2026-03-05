@@ -26,15 +26,15 @@
         <ImageView
             android:layout_width="0dp"
             android:layout_height="30dp"
+            android:layout_marginHorizontal="10dp"
             android:adjustViewBounds="true"
             android:contentDescription="@string/task_bar_foreground"
             android:scaleType="fitXY"
             android:src="@drawable/tasks_bar_foreground"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintWidth_percent="0.3"
-            android:layout_marginHorizontal="10dp"/>
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_percent="0.3" />
 
         <ImageView
             android:layout_width="match_parent"
@@ -91,16 +91,53 @@
     </androidx.cardview.widget.CardView>
 
     <!--Tripulant card-->
-    <ImageView
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/tipulant_card"
         android:layout_width="0dp"
         android:layout_height="0dp"
+        android:background="@drawable/tarjeta_tripulant"
         android:scaleType="fitXY"
-        android:src="@drawable/tarjeta_tripulant"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHeight_percent="0.6"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintWidth_percent="0.9" />
+        app:layout_constraintWidth_percent="0.9">
+
+        <ImageView
+            android:id="@+id/img_player"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginBottom="7dp"
+            android:contentDescription="@string/personatje_del_jugador"
+            android:scaleType="fitEnd"
+            android:src="@drawable/fp_vermell"
+            app:layout_constraintBottom_toTopOf="@+id/separador"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHeight_percent="0.35"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintWidth_percent="0.4" />
+
+        <View
+            android:id="@+id/separador"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHeight_percent="0.15"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageView
+            android:id="@+id/btn_report"
+            android:layout_width="150dp"
+            android:layout_height="150dp"
+            android:src="@drawable/report_bw"
+            app:layout_constraintTop_toBottomOf="@+id/separador"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
