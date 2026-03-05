@@ -17,4 +17,5 @@
     <string name="buton_to_deny_vote">Buton to deny vote</string>
     <string name="vote_subtext">qui és l\'impostor?</string>
     <string name="no_votar_btn_text">no votar</string>
+    <string name="personatje_del_jugador">Personatje del jugador.</string>
 </resources>
