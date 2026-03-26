@@ -53,7 +53,7 @@ class LobyActivity : AppCompatActivity() {
     }
 
     private fun navigateToGame() {
-        val intent = Intent(this, Game::class.java)
+        val intent = Intent(this, RBActivity::class.java)
         startActivity(intent)
     }
 

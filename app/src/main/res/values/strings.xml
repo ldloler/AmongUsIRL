@@ -18,4 +18,7 @@
     <string name="vote_subtext">qui és l\'impostor?</string>
     <string name="no_votar_btn_text">no votar</string>
     <string name="personatje_del_jugador">Personatje del jugador.</string>
+    <string name="reuni_d_emerg_ncia">Reunií d\'emergència</string>
+    <string name="cadaver_reportat">Cadaver reportat</string>
+    <string name="red_flash">Red flash</string>
 </resources>
