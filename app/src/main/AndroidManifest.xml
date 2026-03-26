@@ -12,6 +12,12 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.AmongUsIRL">
         <activity
+            android:name=".EMActivity"
+            android:exported="false" />
+        <activity
+            android:name=".RBActivity"
+            android:exported="false" />
+        <activity
             android:name=".VoteActivity"
             android:exported="false" />
         <activity
