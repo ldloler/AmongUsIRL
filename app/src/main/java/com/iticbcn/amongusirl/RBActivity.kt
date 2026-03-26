@@ -17,7 +17,7 @@ class RBActivity: AppCompatActivity() {
     }
 
     private fun initui() {
-        binding.icon.setImageResource(R.drawable.boton_emergencia)
+        binding.icon.setImageResource(R.drawable.blanc_dead)
         binding.title.text = "Cadaver reportat"
         binding.title.setTextColor(Color.RED)
     }
