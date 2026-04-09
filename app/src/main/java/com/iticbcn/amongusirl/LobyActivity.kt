@@ -9,6 +9,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.iticbcn.amongusirl.databinding.ActivityLobyBinding
 import kotlinx.coroutines.launch
+import kotlin.math.log
 
 class LobyActivity : AppCompatActivity() {
 
@@ -19,42 +20,52 @@ class LobyActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityLobyBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        viewModel.iniciarConnexio("ws://10.0.2.2:1880/ws/game")
         initUi()
+        initObvservers()
         initListeners()
-        initObservers()
+    }
+
+    private fun initObvservers() {
+        lifecycleScope.launch {
+            viewModel.loginResult.collect { resposta ->
+                val (loginOk, msg) = resposta
+
+                if (loginOk) {
+                    navigateToGame()
+                } else {
+                    showJoinError()
+                }
+            }
+        }
     }
 
     private fun initUi() {
         binding.llMsgEspera.visibility = View.INVISIBLE
     }
 
-    private fun initObservers() {
-        viewModel.state.observe(this) { estat ->
-            when (estat) {
-                JoinState.Error -> showJoinError()
-                JoinState.Joined -> navigateToGame()
-                JoinState.Joining -> showWaiting()
-                JoinState.Wait -> null
-            }
-        }
-    }
-
     private fun initListeners() {
         binding.buttonJoinLoby.setOnClickListener {
-            lifecycleScope.launch {
-                viewModel.join(binding.etCodi.text.toString(), binding.etNom.text.toString())
-            }
+            showWaiting() // Mostrem un missatge d'espera mentres es processa la petició
+            viewModel.enviarAccioLogin(
+                binding.etCodi.text.toString(),
+                binding.etNom.text.toString(),
+                "2"
+            )
         }
     }
 
     private fun showJoinError() {
         // Shows connecting error to game.
         Toast.makeText(this, "No s'ha pogut connectar el loby", Toast.LENGTH_LONG).show()
+        binding.llEditTexts.visibility = View.VISIBLE
+        binding.llMsgEspera.visibility = View.INVISIBLE
     }
 
     private fun navigateToGame() {
         val intent = Intent(this, Game::class.java)
         startActivity(intent)
+        finish()
     }
 
     private fun showWaiting() {
