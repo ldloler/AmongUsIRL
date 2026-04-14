@@ -63,6 +63,7 @@ class LobyActivity : AppCompatActivity() {
     }
 
     private fun navigateToGame() {
+        Partida.id = binding.etCodi.text.toString()
         val intent = Intent(this, Game::class.java)
         startActivity(intent)
         finish()
