@@ -15,8 +15,6 @@ class LobyViewModel : ViewModel() {
 
     val isConnected: StateFlow<Boolean> = WebSocketRepository.isConnected
 
-    // Utilitzem SharedFlow per a "esdeveniments" (canviar de pantalla, mostrar errors).
-    // Emetrà un Pair: el Boolean és l'estat (true=èxit) i l'String és el missatge.
     private val _loginResult = MutableSharedFlow<Pair<Boolean, String>>()
     val loginResult: SharedFlow<Pair<Boolean, String>> = _loginResult.asSharedFlow()
 
@@ -26,12 +24,9 @@ class LobyViewModel : ViewModel() {
             WebSocketRepository.lastMessage.collect { jsonString ->
                 if (jsonString.isNotEmpty()) {
                     try {
-                        // El ViewModel s'encarrega de processar les dades
                         val resposta = gson.fromJson(jsonString, ServerResponse::class.java)
 
-                        // Si l'ID és 0 (la teva resposta de Login)
                         if (resposta.id == 0) {
-                            // Avisem a l'Activity passant-li l'status i el msg del teu servidor
                             _loginResult.emit(Pair(resposta.status, resposta.msg))
                         }
                     } catch (e: Exception) {

@@ -3,6 +3,7 @@ package com.iticbcn.amongusirl
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
+import androidx.activity.OnBackPressedCallback
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -25,6 +26,11 @@ class VoteActivity : AppCompatActivity() {
 
         initUi()
         initListenners()
+
+        // Bloqueo el uso de ir a la pagina anterior.
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {}
+        })
     }
 
     private fun initUi() {

@@ -1,6 +1,7 @@
 package com.iticbcn.amongusirl
 
 import android.os.Bundle
+import androidx.activity.OnBackPressedCallback
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.graphics.drawable.toDrawable
@@ -18,6 +19,11 @@ class EMActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         initui()
+
+        // Bloqueo el uso de ir a la pagina anterior.
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {}
+        })
     }
 
     private fun initui() {

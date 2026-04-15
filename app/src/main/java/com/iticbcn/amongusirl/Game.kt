@@ -1,14 +1,21 @@
 package com.iticbcn.amongusirl
 
+import android.content.Intent
 import android.os.Bundle
 import android.util.Log
+import android.window.OnBackInvokedDispatcher
+import androidx.activity.OnBackPressedCallback
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.iticbcn.amongusirl.databinding.ActivityGameBinding
+import kotlinx.coroutines.launch
 
 class Game : AppCompatActivity() {
 
     private lateinit var binding: ActivityGameBinding
+    private val viewModel: GameViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -18,10 +25,52 @@ class Game : AppCompatActivity() {
         initUi()
         initListeners()
         initObservers()
+
+        // Bloqueo el uso de ir a la pagina anterior.
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {}
+        })
     }
 
     private fun initObservers() {
-        Log.d("initObservers", "Not yet inplemented")
+        lifecycleScope.launch {
+            viewModel.reportResult.collect { resposta ->
+                val (status, reporter, dead) = resposta
+
+                if (status) {
+                    navigateToRBActivity(reporter, dead)
+                }
+            }
+        }
+
+        lifecycleScope.launch {
+            viewModel.killResult.collect { resposta ->
+                val (status, userdied, msg) = resposta
+
+                if (status) {
+                    // Si ha mort, s'activa el boto de report
+                }
+            }
+        }
+
+        lifecycleScope.launch {
+            viewModel.emResult.collect { resposta ->
+                val (status, reporter) = resposta
+            }
+        }
+
+        lifecycleScope.launch {
+            viewModel.sabotageResult.collect { resposta ->
+            }
+        }
+    }
+
+    private fun navigateToRBActivity(reporter: String, dead: String) {
+        val intent = Intent(this, RBActivity::class.java)
+            .putExtra("reporter", reporter)
+            .putExtra("dead", dead)
+
+        startActivity(intent)
     }
 
     private fun initListeners() {
