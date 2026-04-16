@@ -15,8 +15,8 @@ class GameViewModel: ViewModel() {
 
     val isConnected: StateFlow<Boolean> = WebSocketRepository.isConnected
 
-    private val _reportResult = MutableSharedFlow<Triple<Boolean, String, String>>()
-    val reportResult: SharedFlow<Triple<Boolean, String, String>> = _reportResult.asSharedFlow()
+    private val _reportResult = MutableSharedFlow<ServerResponse>()
+    val reportResult: SharedFlow<ServerResponse> = _reportResult.asSharedFlow()
 
     private val _killResult = MutableSharedFlow<Triple<Boolean, Boolean, String>>()
     val killResult: SharedFlow<Triple<Boolean, Boolean, String>> = _killResult.asSharedFlow()
@@ -36,7 +36,7 @@ class GameViewModel: ViewModel() {
                         val resposta = gson.fromJson(jsonString, ServerResponse::class.java)
 
                         if (resposta.id == 2) {
-                            _reportResult.emit(Triple(resposta.status, resposta.reporter, resposta.dead))
+                            _reportResult.emit(resposta)
                         } else if (resposta.id == 3) {
                             _killResult.emit(Triple(resposta.status, resposta.userdied, resposta.msg))
                         } else if (resposta.id == 4) {

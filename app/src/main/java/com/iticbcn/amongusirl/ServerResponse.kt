@@ -6,5 +6,6 @@ data class ServerResponse(
     val userdied: Boolean,
     val reporter: String,
     val dead: String,
-    val msg: String
+    val msg: String,
+    val jugadors: List<User>
 )

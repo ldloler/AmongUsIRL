@@ -2,7 +2,9 @@ package com.iticbcn.amongusirl
 
 import android.content.Intent
 import android.graphics.Color
+import android.os.Build
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
@@ -34,9 +36,32 @@ class RBActivity: AppCompatActivity() {
     }
 
     private fun navigateToVote() {
-        val intent = Intent(this, VoteActivity::class.java)
-            .putExtra("reporter", intent.getStringExtra("reporter"))
-        startActivity(intent)
+        // 1. Extraemos los datos del Intent que LLEGÓ (el de la Activity)
+        val reporterOriginal = intent.getStringExtra("reporter")
+
+        // Leemos la lista compatible con Android 13+
+        val jugadorsOriginals = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            intent.getParcelableArrayListExtra("jugadors", User::class.java)
+        } else {
+            @Suppress("DEPRECATION")
+            intent.getParcelableArrayListExtra<User>("jugadors")
+        }
+
+        Log.d("users_RBActivity", "Lista recibida: $jugadorsOriginals")
+
+        // 2. Creamos el Intent que va a SALIR hacia VoteActivity
+        val intentHaciaVote = Intent(this, VoteActivity::class.java)
+
+        // 3. Metemos los datos en el NUEVO Intent
+        intentHaciaVote.putExtra("reporter", reporterOriginal)
+
+        if (jugadorsOriginals != null) {
+            // MUY IMPORTANTE: Asegúrate de que usamos 'intentHaciaVote'
+            intentHaciaVote.putParcelableArrayListExtra("jugadors", jugadorsOriginals)
+        }
+
+        // 4. Arrancamos LA NUEVA actividad con EL NUEVO Intent
+        startActivity(intentHaciaVote)
         finish()
     }
 

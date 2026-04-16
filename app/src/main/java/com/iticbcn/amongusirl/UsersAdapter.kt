@@ -7,8 +7,8 @@ import android.widget.LinearLayout
 import androidx.recyclerview.widget.RecyclerView
 
 class UsersAdapter(
-    private val items: List<String>,
-    private val onItemClick: (String) -> Unit
+    private val items: List<User>,
+    private val onItemClick: (User) -> Unit
 ) : RecyclerView.Adapter<UsersHolder>() {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): UsersHolder {

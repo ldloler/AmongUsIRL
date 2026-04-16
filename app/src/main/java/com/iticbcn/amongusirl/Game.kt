@@ -35,10 +35,8 @@ class Game : AppCompatActivity() {
     private fun initObservers() {
         lifecycleScope.launch {
             viewModel.reportResult.collect { resposta ->
-                val (status, reporter, dead) = resposta
-
-                if (status) {
-                    navigateToRBActivity(reporter, dead)
+                if (resposta.status) {
+                    navigateToRBActivity(resposta.reporter, resposta.dead, resposta.jugadors)
                 }
             }
         }
@@ -65,11 +63,12 @@ class Game : AppCompatActivity() {
         }
     }
 
-    private fun navigateToRBActivity(reporter: String, dead: String) {
+    private fun navigateToRBActivity(reporter: String, dead: String, jugadors: List<User>) {
         val intent = Intent(this, RBActivity::class.java)
             .putExtra("reporter", reporter)
             .putExtra("dead", dead)
-
+            .putParcelableArrayListExtra("jugadors", ArrayList(jugadors))
+        Log.d("users", ArrayList(jugadors).toString())
         startActivity(intent)
     }
 
