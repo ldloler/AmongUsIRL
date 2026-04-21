@@ -74,24 +74,12 @@ class VoteActivity : AppCompatActivity() {
 
     private fun initListenners() {
         binding.btnAccept.setOnClickListener {
-            Toast.makeText(
-                this,
-                "accept",
-                Toast.LENGTH_SHORT
-            ).show()
-
             // TODO: Send vote to api
             binding.btnAccept.visibility = View.INVISIBLE
             binding.btnDeny.visibility = View.INVISIBLE
         }
 
         binding.btnDeny.setOnClickListener {
-            Toast.makeText(
-                this,
-                "deny",
-                Toast.LENGTH_SHORT
-            ).show()
-
             binding.llUserConfirm.visibility = View.INVISIBLE
             binding.llPlayersList.visibility = View.VISIBLE
         }

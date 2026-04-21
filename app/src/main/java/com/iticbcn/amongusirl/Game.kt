@@ -53,7 +53,9 @@ class Game : AppCompatActivity() {
 
         lifecycleScope.launch {
             viewModel.emResult.collect { resposta ->
-                val (status, reporter) = resposta
+                if (resposta.status) {
+                    navigateToEMActivity(resposta.reporter, resposta.jugadors)
+                }
             }
         }
 
@@ -67,6 +69,14 @@ class Game : AppCompatActivity() {
         val intent = Intent(this, RBActivity::class.java)
             .putExtra("reporter", reporter)
             .putExtra("dead", dead)
+            .putParcelableArrayListExtra("jugadors", ArrayList(jugadors))
+        Log.d("users", ArrayList(jugadors).toString())
+        startActivity(intent)
+    }
+
+    private fun navigateToEMActivity(reporter: String, jugadors: List<User>) {
+        val intent = Intent(this, EMActivity::class.java)
+            .putExtra("reporter", reporter)
             .putParcelableArrayListExtra("jugadors", ArrayList(jugadors))
         Log.d("users", ArrayList(jugadors).toString())
         startActivity(intent)

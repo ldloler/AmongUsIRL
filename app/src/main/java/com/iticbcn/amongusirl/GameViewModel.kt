@@ -21,8 +21,8 @@ class GameViewModel: ViewModel() {
     private val _killResult = MutableSharedFlow<Triple<Boolean, Boolean, String>>()
     val killResult: SharedFlow<Triple<Boolean, Boolean, String>> = _killResult.asSharedFlow()
 
-    private val _emResult = MutableSharedFlow<Pair<Boolean, String>>()
-    val emResult: SharedFlow<Pair<Boolean, String>> = _emResult.asSharedFlow()
+    private val _emResult = MutableSharedFlow<ServerResponse>()
+    val emResult: SharedFlow<ServerResponse> = _emResult.asSharedFlow()
 
     private val _sabotageResult = MutableSharedFlow<Pair<Boolean, String>>()
     val sabotageResult: SharedFlow<Pair<Boolean, String>> = _sabotageResult.asSharedFlow()
@@ -40,7 +40,7 @@ class GameViewModel: ViewModel() {
                         } else if (resposta.id == 3) {
                             _killResult.emit(Triple(resposta.status, resposta.userdied, resposta.msg))
                         } else if (resposta.id == 4) {
-                            _emResult.emit(Pair(resposta.status, resposta.reporter))
+                            _emResult.emit(resposta)
                         } else if (resposta.id == 5) {
                             // TODO: Falta definir encara
                             _sabotageResult.emit(Pair(resposta.status, resposta.msg))
