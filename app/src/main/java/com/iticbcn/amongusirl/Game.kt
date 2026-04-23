@@ -78,7 +78,7 @@ class Game : AppCompatActivity() {
         val intent = Intent(this, EMActivity::class.java)
             .putExtra("reporter", reporter)
             .putParcelableArrayListExtra("jugadors", ArrayList(jugadors))
-        Log.d("users", ArrayList(jugadors).toString())
+        Log.d("users_RBActivity", ArrayList(jugadors).toString())
         startActivity(intent)
     }
 

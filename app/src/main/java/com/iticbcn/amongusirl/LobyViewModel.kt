@@ -43,13 +43,13 @@ class LobyViewModel : ViewModel() {
 
     fun enviarAccioLogin(gameId: String, playerName: String, playerUid: String) {
         if (playerName.isBlank()) return
-
-        val player = PlayerInfo(nom = playerName, uid = playerUid)
+        PlayerInfo.name = playerName
+        PlayerInfo.uid = playerUid
         val loginMessage = ActionMessage(
             partidaId = gameId,
             id = 0,
             name = "login",
-            jugador = player
+            jugador = User(playerName, playerUid, true, "")
         )
 
         val jsonString = gson.toJson(loginMessage)

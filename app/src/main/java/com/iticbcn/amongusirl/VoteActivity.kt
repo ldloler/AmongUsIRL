@@ -5,14 +5,18 @@ import android.util.Log
 import android.view.View
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.iticbcn.amongusirl.databinding.ActivityVoteBinding
+import kotlinx.coroutines.launch
 
 class VoteActivity : AppCompatActivity() {
     private lateinit var binding: ActivityVoteBinding
+    private val viewModel: VoteViewModel by viewModels()
     private lateinit var recyclerView: RecyclerView
     private lateinit var adapter: UsersAdapter
 
@@ -23,6 +27,7 @@ class VoteActivity : AppCompatActivity() {
 
         initUi()
         initListenners()
+        initObservers()
 
         // Bloqueo el uso de ir a la pagina anterior.
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
@@ -43,24 +48,24 @@ class VoteActivity : AppCompatActivity() {
 
         /*val users: Array<User> = */
         val jugadors = intent.getParcelableArrayListExtra<User>("jugadors") ?: arrayListOf()
-        Log.d("users", jugadors.toString())
+        Log.d("users_RBActivity", jugadors.toString())
         adapter = UsersAdapter(
             items = jugadors,
             onItemClick = { username: User ->
                 val imagenRes = when (username.color) {
-                    "blanc"    -> if (username.esVivo) R.drawable.blanc else R.drawable.blanc_dead
-                    "blau"     -> if (username.esVivo) R.drawable.blau else R.drawable.blau_dead
+                    "blanc" -> if (username.esVivo) R.drawable.blanc else R.drawable.blanc_dead
+                    "blau" -> if (username.esVivo) R.drawable.blau else R.drawable.blau_dead
                     "blau_cel" -> if (username.esVivo) R.drawable.blau_cel else R.drawable.blau_cel_dead
-                    "cyan"     -> if (username.esVivo) R.drawable.cyan else R.drawable.cyan_dead
-                    "groc"     -> if (username.esVivo) R.drawable.groc else R.drawable.groc_dead
-                    "lila"     -> if (username.esVivo) R.drawable.lila else R.drawable.lila_dead
-                    "marro"    -> if (username.esVivo) R.drawable.marro else R.drawable.marro_dead
-                    "negre"    -> if (username.esVivo) R.drawable.negre else R.drawable.negre_dead
-                    "rosa"     -> if (username.esVivo) R.drawable.rosa else R.drawable.rosa_dead
-                    "tronja"   -> if (username.esVivo) R.drawable.tronja else R.drawable.tronja_dead
-                    "verd"     -> if (username.esVivo) R.drawable.verd else R.drawable.verd_dead
-                    "vermell"  -> if (username.esVivo) R.drawable.vermell else R.drawable.vermell_dead
-                    else       -> if (username.esVivo) R.drawable.vermell else R.drawable.vermell_dead
+                    "cyan" -> if (username.esVivo) R.drawable.cyan else R.drawable.cyan_dead
+                    "groc" -> if (username.esVivo) R.drawable.groc else R.drawable.groc_dead
+                    "lila" -> if (username.esVivo) R.drawable.lila else R.drawable.lila_dead
+                    "marro" -> if (username.esVivo) R.drawable.marro else R.drawable.marro_dead
+                    "negre" -> if (username.esVivo) R.drawable.negre else R.drawable.negre_dead
+                    "rosa" -> if (username.esVivo) R.drawable.rosa else R.drawable.rosa_dead
+                    "tronja" -> if (username.esVivo) R.drawable.tronja else R.drawable.tronja_dead
+                    "verd" -> if (username.esVivo) R.drawable.verd else R.drawable.verd_dead
+                    "vermell" -> if (username.esVivo) R.drawable.vermell else R.drawable.vermell_dead
+                    else -> if (username.esVivo) R.drawable.vermell else R.drawable.vermell_dead
                 }
                 binding.vUservoted.tvUsername.text = username.nom
                 binding.vUservoted.ivImgUser.setImageResource(imagenRes)
@@ -74,7 +79,11 @@ class VoteActivity : AppCompatActivity() {
 
     private fun initListenners() {
         binding.btnAccept.setOnClickListener {
-            // TODO: Send vote to api
+            viewModel.enviarAccioVote(
+                Partida.id,
+                PlayerInfo.name,
+                vote = binding.vUservoted.tvUsername.text.toString()
+            )
             binding.btnAccept.visibility = View.INVISIBLE
             binding.btnDeny.visibility = View.INVISIBLE
         }
@@ -95,9 +104,26 @@ class VoteActivity : AppCompatActivity() {
                     binding.llUserConfirm.visibility = View.INVISIBLE
                     binding.llPlayersList.visibility = View.INVISIBLE
 
-                    // TODO: Send vote to api
+                    viewModel.enviarAccioVote(
+                        Partida.id,
+                        PlayerInfo.name,
+                        vote = "no_votar"
+                    )
                 }
                 .show()
+        }
+    }
+
+    private fun initObservers() {
+        lifecycleScope.launch {
+            viewModel.voteResult.collect { resposta ->
+                val (status, msg) = resposta
+                if (status) {
+                    if (msg == "finish") {
+                        finish()
+                    }
+                }
+            }
         }
     }
 }
