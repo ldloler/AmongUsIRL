@@ -1,6 +1,7 @@
 package com.iticbcn.amongusirl
 
 import android.os.Parcelable
+import kotlinx.parcelize.IgnoredOnParcel
 import kotlinx.parcelize.Parcelize
 
 @Parcelize
@@ -8,7 +9,8 @@ data class User(
     var nom: String,
     var uid: String,
     var esVivo: Boolean,
-    var color: String
+    var color: String,
+    var tasks: List<Tarea> = mutableListOf()
 ): Parcelable
 
 data class ActionMessage(

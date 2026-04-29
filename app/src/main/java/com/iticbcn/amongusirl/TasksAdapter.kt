@@ -5,7 +5,7 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 
 class TasksAdapter(
-    private val items: List<String>,
+    private val items: List<Tarea>,
 ) : RecyclerView.Adapter<TasksHolder>() {
 
     /**

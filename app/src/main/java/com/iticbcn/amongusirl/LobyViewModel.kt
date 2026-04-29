@@ -15,8 +15,8 @@ class LobyViewModel : ViewModel() {
 
     val isConnected: StateFlow<Boolean> = WebSocketRepository.isConnected
 
-    private val _loginResult = MutableSharedFlow<Pair<Boolean, String>>()
-    val loginResult: SharedFlow<Pair<Boolean, String>> = _loginResult.asSharedFlow()
+    private val _loginResult = MutableSharedFlow<Triple<Boolean, String, List<User>>>()
+    val loginResult: SharedFlow<Triple<Boolean, String, List<User>>> = _loginResult.asSharedFlow()
 
     init {
         // En crear el ViewModel, ens posem a escoltar el Repositori en segon pla
@@ -27,7 +27,7 @@ class LobyViewModel : ViewModel() {
                         val resposta = gson.fromJson(jsonString, ServerResponse::class.java)
 
                         if (resposta.id == 0) {
-                            _loginResult.emit(Pair(resposta.status, resposta.msg))
+                            _loginResult.emit(Triple(resposta.status, resposta.msg, resposta.jugadors))
                         }
                     } catch (e: Exception) {
                         Log.e("LoginViewModel", "Error llegint el JSON: $jsonString", e)

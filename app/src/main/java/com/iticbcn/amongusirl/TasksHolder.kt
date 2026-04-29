@@ -14,7 +14,8 @@ class TasksHolder(
      * Actualitza les vistes de la fila amb les dades de MyItem
      * i configura els listeners d'esdeveniments.
      */
-    fun bind(text: String) {
-        tvTask.text = text
+    fun bind(tarea: Tarea) {
+        tvTask.text = tarea.descripcio
+        tvTask.setTextColor(if (tarea.isFinished) 0xFF00FF00.toInt() else 0xFFFFFFFF.toInt())
     }
 }
