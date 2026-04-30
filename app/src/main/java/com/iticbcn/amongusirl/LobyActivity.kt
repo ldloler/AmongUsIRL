@@ -2,6 +2,7 @@ package com.iticbcn.amongusirl
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import android.widget.Toast
 import androidx.activity.viewModels
@@ -29,9 +30,13 @@ class LobyActivity : AppCompatActivity() {
     private fun initObvservers() {
         lifecycleScope.launch {
             viewModel.loginResult.collect { resposta ->
-                val (loginOk, msg) = resposta
+                val (loginOk, msg, user) = resposta
 
                 if (loginOk) {
+                    PlayerInfo.name = user[0].nom
+                    PlayerInfo.color = user[0].color
+                    PlayerInfo.uid = user[0].uid
+                    PlayerInfo.tasks = user[0].tasks
                     navigateToGame()
                 } else {
                     showJoinError()

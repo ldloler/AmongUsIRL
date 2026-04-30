@@ -87,18 +87,25 @@ class Game : AppCompatActivity() {
     }
 
     private fun initUi() {
-        val llistaTasks = listOf(
-            "Storage: Fix Wiring (0/3)",
-            "Admin: Swipe Card",
-            "MedBay: Inspect Sample",
-            "Storage: Fuel Engines (0/2)",
-            "O2: Clean Filter",
-            "Navigation: Download Data (0/2)"
-        )
+        binding.imgPlayer.setImageResource(when (PlayerInfo.color) {
+            "blanc"    -> R.drawable.blanc
+            "blau"     -> R.drawable.blau
+            "blau_cel" -> R.drawable.blau_cel
+            "cyan"     -> R.drawable.cyan
+            "groc"     -> R.drawable.groc
+            "lila"     -> R.drawable.lila
+            "marro"    -> R.drawable.marro
+            "negre"    -> R.drawable.negre
+            "rosa"     -> R.drawable.rosa
+            "tronja"   -> R.drawable.tronja
+            "verd"     -> R.drawable.verd
+            "vermell"  -> R.drawable.vermell
+            else       -> R.drawable.vermell
+        })
 
         binding.rvTesklist.layoutManager = LinearLayoutManager(this)
 
-        val adapter = TasksAdapter(llistaTasks)
+        val adapter = TasksAdapter(PlayerInfo.tasks)
 
         binding.rvTesklist.adapter = adapter
     }
