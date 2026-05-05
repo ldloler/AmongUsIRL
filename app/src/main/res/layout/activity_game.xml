@@ -90,54 +90,99 @@
         </LinearLayout>
     </androidx.cardview.widget.CardView>
 
-    <!--Tripulant card-->
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/tipulant_card"
+    <!-- Card Container for Flip Animation -->
+    <FrameLayout
+        android:id="@+id/card_container"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:background="@drawable/tarjeta_tripulant"
-        android:scaleType="fitXY"
+        android:layout_marginBottom="20dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHeight_percent="0.6"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintWidth_percent="0.9">
 
-        <ImageView
-            android:id="@+id/img_player"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:layout_marginBottom="7dp"
-            android:contentDescription="@string/personatje_del_jugador"
-            android:scaleType="fitEnd"
-            android:src="@drawable/fp_vermell"
-            app:layout_constraintBottom_toTopOf="@+id/separador"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHeight_percent="0.35"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintWidth_percent="0.4" />
-
-        <View
-            android:id="@+id/separador"
+        <!-- Tripulant card FRONT -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/card_front"
             android:layout_width="match_parent"
-            android:layout_height="0dp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHeight_percent="0.15"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            android:layout_height="match_parent"
+            android:background="@drawable/tarjeta_tripulant">
 
-        <ImageView
-            android:id="@+id/btn_report"
-            android:layout_width="150dp"
-            android:layout_height="150dp"
-            android:src="@drawable/report_bw"
-            app:layout_constraintTop_toBottomOf="@+id/separador"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent" />
+            <ImageView
+                android:id="@+id/img_player"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_marginBottom="7dp"
+                android:contentDescription="@string/personatje_del_jugador"
+                android:scaleType="fitEnd"
+                android:src="@drawable/fp_vermell"
+                app:layout_constraintBottom_toTopOf="@+id/separador"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHeight_percent="0.35"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintWidth_percent="0.4" />
 
+            <View
+                android:id="@+id/separador"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHeight_percent="0.15"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
 
-    </androidx.constraintlayout.widget.ConstraintLayout>
+            <ImageView
+                android:id="@+id/btn_report"
+                android:layout_width="150dp"
+                android:layout_height="150dp"
+                android:src="@drawable/report_bw"
+                app:layout_constraintTop_toBottomOf="@+id/separador"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- Tripulant card BACK (Rollback) -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/card_back"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <Button
+                    android:id="@+id/btn_flip_back"
+                    android:layout_width="200dp"
+                    android:layout_height="wrap_content"
+                    android:text="Tornar"
+                    android:layout_marginBottom="20dp"/>
+
+                <Button
+                    android:id="@+id/btn_kill"
+                    android:layout_width="200dp"
+                    android:layout_height="wrap_content"
+                    android:text="Kill"
+                    android:layout_marginBottom="20dp" />
+
+                <Button
+                    android:id="@+id/btn_sabotage"
+                    android:layout_width="200dp"
+                    android:layout_height="wrap_content"
+                    android:text="Sabotage" />
+
+            </LinearLayout>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </FrameLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
