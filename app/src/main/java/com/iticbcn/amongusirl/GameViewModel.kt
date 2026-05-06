@@ -52,4 +52,24 @@ class GameViewModel: ViewModel() {
             }
         }
     }
+
+    fun enviarAccioKill(partidaId: String, name: String, uidVictima: String) {
+        val action = ActionMessage(
+            partidaId = partidaId,
+            id = 3,
+            name = name,
+            dead = uidVictima
+        )
+        WebSocketRepository.enviarMissatge(gson.toJson(action))
+    }
+
+    fun enviarAccioReport(partidaId: String, name: String, uidCuerpo: String) {
+        val action = ActionMessage(
+            partidaId = partidaId,
+            id = 2,
+            reporter = name,
+            dead = uidCuerpo
+        )
+        WebSocketRepository.enviarMissatge(gson.toJson(action))
+    }
 }

@@ -49,10 +49,12 @@ class Game : AppCompatActivity() {
         }
 
         lifecycleScope.launch {
-            viewModel.killResult.collect { resposta ->
-                val (status, userdied, msg) = resposta
-
-                if (status) {
+            viewModel.killResult.collect { (status, userdied, msg) ->
+                if (status && userdied) {
+                    binding.btnReport.setImageResource(R.drawable.report_bw)
+                    binding.btnReport.setOnClickListener(null)
+                    binding.btnReport.isEnabled = false
+                    binding.btnReport.isClickable = false
                 }
             }
         }
@@ -111,6 +113,7 @@ class Game : AppCompatActivity() {
         binding.btnKill.setOnClickListener {
             NfcManager.startReceiving(this) { uidVictima ->
                 runOnUiThread {
+                    viewModel.enviarAccioKill(Partida.id, PlayerInfo.name, uidVictima)
                     Toast.makeText(this, "UID Detectado: $uidVictima", Toast.LENGTH_SHORT).show()
                     NfcManager.stopReceiving(this)
                 }
@@ -120,10 +123,15 @@ class Game : AppCompatActivity() {
         binding.btnReport.setOnClickListener {
             NfcManager.startReceiving(this) { uidCuerpo ->
                 runOnUiThread {
+                    viewModel.enviarAccioReport(Partida.id, PlayerInfo.name, uidCuerpo)
                     Toast.makeText(this, "Cuerpo detectado: $uidCuerpo", Toast.LENGTH_SHORT).show()
                     NfcManager.stopReceiving(this)
                 }
             }
+        }
+        
+        binding.btnSabotage.setOnClickListener {
+            Log.d("Game", "Sabotage clicked")
         }
     }
 
