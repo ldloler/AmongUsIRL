@@ -3,19 +3,25 @@ package com.iticbcn.amongusirl
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
-import android.window.OnBackInvokedDispatcher
+import android.view.GestureDetector
+import android.view.MotionEvent
+import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.iticbcn.amongusirl.databinding.ActivityGameBinding
+import com.iticbcn.amongusirl.nfc.NfcManager
 import kotlinx.coroutines.launch
 
 class Game : AppCompatActivity() {
 
     private lateinit var binding: ActivityGameBinding
     private val viewModel: GameViewModel by viewModels()
+    private lateinit var gestureDetector: GestureDetector
+    private var isFrontVisible = true
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -26,7 +32,8 @@ class Game : AppCompatActivity() {
         initListeners()
         initObservers()
 
-        // Bloqueo el uso de ir a la pagina anterior.
+        NfcManager.startSending(PlayerInfo.uid)
+
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {}
         })
@@ -46,7 +53,6 @@ class Game : AppCompatActivity() {
                 val (status, userdied, msg) = resposta
 
                 if (status) {
-                    // Si ha mort, s'activa el boto de report
                 }
             }
         }
@@ -83,7 +89,55 @@ class Game : AppCompatActivity() {
     }
 
     private fun initListeners() {
-        Log.d("initListeners", "Not yet inplemented")
+        gestureDetector = GestureDetector(this, object : GestureDetector.SimpleOnGestureListener() {
+            override fun onFling(e1: MotionEvent?, e2: MotionEvent, velocityX: Float, velocityY: Float): Boolean {
+                if (e1 != null && Math.abs(e1.x - e2.x) > 100) {
+                    flipCard()
+                    return true
+                }
+                return false
+            }
+        })
+
+        binding.cardContainer.setOnTouchListener { _, event ->
+            gestureDetector.onTouchEvent(event)
+            true
+        }
+
+        binding.btnFlipBack.setOnClickListener {
+            flipCard()
+        }
+
+        binding.btnKill.setOnClickListener {
+            NfcManager.startReceiving(this) { uidVictima ->
+                runOnUiThread {
+                    Toast.makeText(this, "UID Detectado: $uidVictima", Toast.LENGTH_SHORT).show()
+                    NfcManager.stopReceiving(this)
+                }
+            }
+        }
+
+        binding.btnReport.setOnClickListener {
+            NfcManager.startReceiving(this) { uidCuerpo ->
+                runOnUiThread {
+                    Toast.makeText(this, "Cuerpo detectado: $uidCuerpo", Toast.LENGTH_SHORT).show()
+                    NfcManager.stopReceiving(this)
+                }
+            }
+        }
+    }
+
+    private fun flipCard() {
+        val visibleView = if (isFrontVisible) binding.cardFront else binding.cardBack
+        val invisibleView = if (isFrontVisible) binding.cardBack else binding.cardFront
+
+        visibleView.animate().rotationY(if (isFrontVisible) 90f else -90f).setDuration(250).withEndAction {
+            visibleView.isVisible = false
+            invisibleView.isVisible = true
+            invisibleView.rotationY = if (isFrontVisible) -90f else 90f
+            invisibleView.animate().rotationY(0f).setDuration(250).start()
+            isFrontVisible = !isFrontVisible
+        }.start()
     }
 
     private fun initUi() {
@@ -108,5 +162,15 @@ class Game : AppCompatActivity() {
         val adapter = TasksAdapter(PlayerInfo.tasks)
 
         binding.rvTesklist.adapter = adapter
+
+        val distance = 8000
+        val scale = resources.displayMetrics.density * distance
+        binding.cardFront.cameraDistance = scale
+        binding.cardBack.cameraDistance = scale
+    }
+
+    override fun onPause() {
+        super.onPause()
+        NfcManager.stopReceiving(this)
     }
 }
