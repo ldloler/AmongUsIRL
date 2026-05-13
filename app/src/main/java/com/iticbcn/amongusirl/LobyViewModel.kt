@@ -49,7 +49,7 @@ class LobyViewModel : ViewModel() {
             partidaId = gameId,
             id = 0,
             name = "login",
-            jugador = User(playerName, playerUid, true, "")
+            jugador = User(playerName, playerUid, true, "", esImpostor = false)
         )
 
         val jsonString = gson.toJson(loginMessage)

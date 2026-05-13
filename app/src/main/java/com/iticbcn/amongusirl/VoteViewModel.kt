@@ -43,7 +43,7 @@ class VoteViewModel: ViewModel() {
             name = "Vote",
             reporter = playerName,
             vote = vote,
-            jugador = User(playerName, PlayerInfo.uid, true, "")
+            jugador = User(playerName, PlayerInfo.uid, true, "", esImpostor = false)
         )
 
         val jsonString = gson.toJson(loginMessage)

@@ -94,7 +94,9 @@ class Game : AppCompatActivity() {
         gestureDetector = GestureDetector(this, object : GestureDetector.SimpleOnGestureListener() {
             override fun onFling(e1: MotionEvent?, e2: MotionEvent, velocityX: Float, velocityY: Float): Boolean {
                 if (e1 != null && Math.abs(e1.x - e2.x) > 100) {
-                    flipCard()
+                    if (PlayerInfo.esImpostor) {
+                        flipCard()
+                    }
                     return true
                 }
                 return false

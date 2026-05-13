@@ -21,7 +21,7 @@ class LobyActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityLobyBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        viewModel.iniciarConnexio("ws://10.0.2.2:1880/ws/game")
+        viewModel.iniciarConnexio("ws://150.136.106.185:1880/ws/game")
         initUi()
         initObvservers()
         initListeners()
@@ -37,6 +37,7 @@ class LobyActivity : AppCompatActivity() {
                     PlayerInfo.color = user[0].color
                     PlayerInfo.uid = user[0].uid
                     PlayerInfo.tasks = user[0].tasks
+                    PlayerInfo.esImpostor = user[0].esImpostor
                     navigateToGame()
                 } else {
                     showJoinError()
