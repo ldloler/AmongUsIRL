@@ -9,8 +9,10 @@ import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.iticbcn.amongusirl.databinding.ActivityLobyBinding
+import com.iticbcn.amongusirl.nfc.MyNfcService
 import kotlinx.coroutines.launch
 import kotlin.math.log
+import kotlin.random.Random
 
 class LobyActivity : AppCompatActivity() {
 
@@ -56,9 +58,14 @@ class LobyActivity : AppCompatActivity() {
             viewModel.enviarAccioLogin(
                 binding.etCodi.text.toString(),
                 binding.etNom.text.toString(),
-                "2"
+                randomUid()
             )
         }
+    }
+
+    private fun randomUid(): String {
+        return List(4) { Random.nextInt(0, 256) }
+            .joinToString(":") { it.toString(16).padStart(2, '0').uppercase() }
     }
 
     private fun showJoinError() {
