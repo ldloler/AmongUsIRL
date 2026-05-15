@@ -14,6 +14,8 @@ class VoteViewModel: ViewModel() {
 
     private val _voteResult = MutableSharedFlow<Pair<Boolean, String>>()
     val voteResult: SharedFlow<Pair<Boolean, String>> = _voteResult.asSharedFlow()
+    private val _finalPartidaResult = MutableSharedFlow<Pair<Boolean, String>>()
+    val finalPartidaResult: SharedFlow<Pair<Boolean, String>> = _finalPartidaResult.asSharedFlow()
 
     init {
         // En crear el ViewModel, ens posem a escoltar el Repositori en segon pla
@@ -25,6 +27,8 @@ class VoteViewModel: ViewModel() {
 
                         if (resposta.id == 6) {
                             _voteResult.emit(Pair(resposta.status, resposta.msg))
+                        } else if (resposta.id == 10) {
+                            _finalPartidaResult.emit(Pair(resposta.status, resposta.msg))
                         }
                     } catch (e: Exception) {
                         Log.e("LoginViewModel", "Error llegint el JSON: $jsonString", e)
@@ -43,7 +47,7 @@ class VoteViewModel: ViewModel() {
             name = "Vote",
             reporter = playerName,
             vote = vote,
-            jugador = User(playerName, PlayerInfo.uid, true, "")
+            jugador = User(playerName, PlayerInfo.uid, true, "", esImpostor = false)
         )
 
         val jsonString = gson.toJson(loginMessage)

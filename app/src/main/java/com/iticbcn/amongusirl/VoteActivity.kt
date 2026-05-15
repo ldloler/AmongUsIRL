@@ -125,5 +125,13 @@ class VoteActivity : AppCompatActivity() {
                 }
             }
         }
+
+        lifecycleScope.launch {
+            viewModel.finalPartidaResult.collect { (status, msg) ->
+                if (status) {
+                    finish()
+                }
+            }
+        }
     }
 }

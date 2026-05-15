@@ -10,6 +10,7 @@ data class User(
     var uid: String,
     var esVivo: Boolean,
     var color: String,
+    var esImpostor: Boolean,
     var tasks: List<Tarea> = mutableListOf()
 ): Parcelable
 

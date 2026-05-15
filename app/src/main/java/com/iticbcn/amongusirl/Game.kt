@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.util.Log
 import android.view.GestureDetector
 import android.view.MotionEvent
+import android.view.View
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.viewModels
@@ -12,6 +13,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.iticbcn.amongusirl.databinding.ActivityGameBinding
 import com.iticbcn.amongusirl.nfc.NfcManager
 import kotlinx.coroutines.launch
@@ -49,10 +51,12 @@ class Game : AppCompatActivity() {
         }
 
         lifecycleScope.launch {
-            viewModel.killResult.collect { resposta ->
-                val (status, userdied, msg) = resposta
-
-                if (status) {
+            viewModel.killResult.collect { (status, userdied, msg) ->
+                if (status && userdied) {
+                    binding.btnReport.setImageResource(R.drawable.report_bw)
+                    binding.btnReport.setOnClickListener(null)
+                    binding.btnReport.isEnabled = false
+                    binding.btnReport.isClickable = false
                 }
             }
         }
@@ -67,6 +71,21 @@ class Game : AppCompatActivity() {
 
         lifecycleScope.launch {
             viewModel.sabotageResult.collect { resposta ->
+            }
+        }
+
+        lifecycleScope.launch {
+            viewModel.finalPartidaResult.collect { (status, msg) ->
+                if (status) {
+                    MaterialAlertDialogBuilder(this@Game)
+                        .setTitle("S'ha acavat la partida")
+                        .setMessage(msg)
+                        .setCancelable(false)
+                        .setNegativeButton("Sortir") { dialog, _ ->
+                            finish()
+                        }
+                        .show()
+                }
             }
         }
     }
@@ -92,7 +111,9 @@ class Game : AppCompatActivity() {
         gestureDetector = GestureDetector(this, object : GestureDetector.SimpleOnGestureListener() {
             override fun onFling(e1: MotionEvent?, e2: MotionEvent, velocityX: Float, velocityY: Float): Boolean {
                 if (e1 != null && Math.abs(e1.x - e2.x) > 100) {
-                    flipCard()
+                    if (PlayerInfo.esImpostor) {
+                        flipCard()
+                    }
                     return true
                 }
                 return false
@@ -111,6 +132,7 @@ class Game : AppCompatActivity() {
         binding.btnKill.setOnClickListener {
             NfcManager.startReceiving(this) { uidVictima ->
                 runOnUiThread {
+                    viewModel.enviarAccioKill(Partida.id, PlayerInfo.name, uidVictima)
                     Toast.makeText(this, "UID Detectado: $uidVictima", Toast.LENGTH_SHORT).show()
                     NfcManager.stopReceiving(this)
                 }
@@ -120,10 +142,15 @@ class Game : AppCompatActivity() {
         binding.btnReport.setOnClickListener {
             NfcManager.startReceiving(this) { uidCuerpo ->
                 runOnUiThread {
+                    viewModel.enviarAccioReport(Partida.id, PlayerInfo.name, uidCuerpo)
                     Toast.makeText(this, "Cuerpo detectado: $uidCuerpo", Toast.LENGTH_SHORT).show()
                     NfcManager.stopReceiving(this)
                 }
             }
+        }
+        
+        binding.btnSabotage.setOnClickListener {
+            Log.d("Game", "Sabotage clicked")
         }
     }
 

@@ -6,6 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/game_background"
+    android:keepScreenOn="true"
     tools:context=".Game">
 
     <!--Tasks bar-->
@@ -95,7 +96,7 @@
         android:id="@+id/card_container"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_marginBottom="20dp"
+        android:layout_marginBottom="0dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHeight_percent="0.6"
@@ -116,7 +117,7 @@
                 android:layout_marginBottom="7dp"
                 android:contentDescription="@string/personatje_del_jugador"
                 android:scaleType="fitEnd"
-                android:src="@drawable/fp_vermell"
+                android:src="@drawable/vermell"
                 app:layout_constraintBottom_toTopOf="@+id/separador"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintHeight_percent="0.35"
@@ -137,11 +138,26 @@
                 android:id="@+id/btn_report"
                 android:layout_width="150dp"
                 android:layout_height="150dp"
-                android:src="@drawable/report_bw"
+                android:src="@drawable/report_color"
                 app:layout_constraintTop_toBottomOf="@+id/separador"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintBottom_toBottomOf="parent" />
+
+            <TextView
+                android:id="@+id/tv_dead_message"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/white"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:visibility="gone"
+                app:layout_constraintTop_toBottomOf="@+id/separador"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                android:padding="20dp"
+                tools:text="Espera a que un altre jugador reporti el teu cadaver." />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 

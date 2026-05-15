@@ -9,8 +9,10 @@ import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.iticbcn.amongusirl.databinding.ActivityLobyBinding
+import com.iticbcn.amongusirl.nfc.MyNfcService
 import kotlinx.coroutines.launch
 import kotlin.math.log
+import kotlin.random.Random
 
 class LobyActivity : AppCompatActivity() {
 
@@ -21,7 +23,7 @@ class LobyActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityLobyBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        viewModel.iniciarConnexio("ws://10.0.2.2:1880/ws/game")
+        viewModel.iniciarConnexio("ws://150.136.106.185:1880/ws/game")
         initUi()
         initObvservers()
         initListeners()
@@ -37,6 +39,7 @@ class LobyActivity : AppCompatActivity() {
                     PlayerInfo.color = user[0].color
                     PlayerInfo.uid = user[0].uid
                     PlayerInfo.tasks = user[0].tasks
+                    PlayerInfo.esImpostor = user[0].esImpostor
                     navigateToGame()
                 } else {
                     showJoinError()
@@ -55,9 +58,14 @@ class LobyActivity : AppCompatActivity() {
             viewModel.enviarAccioLogin(
                 binding.etCodi.text.toString(),
                 binding.etNom.text.toString(),
-                "2"
+                randomUid()
             )
         }
+    }
+
+    private fun randomUid(): String {
+        return List(4) { Random.nextInt(0, 256) }
+            .joinToString(":") { it.toString(16).padStart(2, '0').uppercase() }
     }
 
     private fun showJoinError() {
