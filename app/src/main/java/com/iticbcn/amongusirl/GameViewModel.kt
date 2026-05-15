@@ -26,6 +26,8 @@ class GameViewModel: ViewModel() {
 
     private val _sabotageResult = MutableSharedFlow<Pair<Boolean, String>>()
     val sabotageResult: SharedFlow<Pair<Boolean, String>> = _sabotageResult.asSharedFlow()
+    private val _finalPartidaResult = MutableSharedFlow<Pair<Boolean, String>>()
+    val finalPartidaResult: SharedFlow<Pair<Boolean, String>> = _finalPartidaResult.asSharedFlow()
 
     init {
         // En crear el ViewModel, ens posem a escoltar el Repositori en segon pla
@@ -44,6 +46,8 @@ class GameViewModel: ViewModel() {
                         } else if (resposta.id == 5) {
                             // TODO: Falta definir encara
                             _sabotageResult.emit(Pair(resposta.status, resposta.msg))
+                        } else if (resposta.id == 10) {
+                            _finalPartidaResult.emit(Pair(resposta.status, resposta.msg))
                         }
                     } catch (e: Exception) {
                         Log.e("LoginViewModel", "Error llegint el JSON: $jsonString", e)

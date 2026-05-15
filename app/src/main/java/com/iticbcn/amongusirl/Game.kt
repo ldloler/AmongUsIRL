@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.util.Log
 import android.view.GestureDetector
 import android.view.MotionEvent
+import android.view.View
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.viewModels
@@ -12,6 +13,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.iticbcn.amongusirl.databinding.ActivityGameBinding
 import com.iticbcn.amongusirl.nfc.NfcManager
 import kotlinx.coroutines.launch
@@ -69,6 +71,21 @@ class Game : AppCompatActivity() {
 
         lifecycleScope.launch {
             viewModel.sabotageResult.collect { resposta ->
+            }
+        }
+
+        lifecycleScope.launch {
+            viewModel.finalPartidaResult.collect { (status, msg) ->
+                if (status) {
+                    MaterialAlertDialogBuilder(this@Game)
+                        .setTitle("S'ha acavat la partida")
+                        .setMessage(msg)
+                        .setCancelable(false)
+                        .setNegativeButton("Sortir") { dialog, _ ->
+                            finish()
+                        }
+                        .show()
+                }
             }
         }
     }
